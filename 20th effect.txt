@@ -1,0 +1,18 @@
+.t add "20th effect" {sh:load {av:0}
+load https://cdn.discordapp.com/attachments/1306660169488404502/1418297182360174695/TCF_1994_Fanfare_Looped.wav?ex=68e35c6e&is=68e20aee&hm=0cecddf40c26bef438ee3beb8c232e0b7b77b28a002d2659e7e86dbb77211923&
+load https://github.com/GanerCodes/AutotuneBot/raw/refs/heads/main/autotune.exe
+
+vidlen=$(ffprobe -i $FILE_1 -show_entries format=duration -v quiet -of csv="p=0")
+ffmpeg -i $FILE_1 -ac 1 -ar 48000 a.wav
+ffmpeg -stream_loop -1 -i $FILE_2 -ac 1 -ar 48000 -t $vidlen b.wav
+wine cmd &>/dev/null && wine ./input/autotune.exe -q -b 75 a.wav b.wav autotune.wav
+ffmpeg -i $FILE_1 -i autotune.wav -map 0:v -map 1:a -shortest  ./output/autotuned.mp4}{iscript:
+load FILE_1 #
+load img https://media.discordapp.net/attachments/1306660169488404502/1424383432862990497/image.png?ex=68e3bff2&is=68e26e72&hm=37a2657bf4e2454925ca0b99f2c7d6a8ab579b7544ed3a19da43a27ce10b7f16&=&format=webp&quality=lossless&width=800&height=600
+get # width 0w
+get # height 0h
+resize img 0w 0h
+hueshifthsv # 180
+overlay # img 0 0 none 0.01 1 true 45
+}
+# code made by nuclear_ntfs#0 on discord
